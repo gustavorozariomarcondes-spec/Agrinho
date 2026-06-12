@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoArado - Sustentabilidade e Tecnologia no Campo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>EcoArado 🌾</h1>
+    <p>Inovação Tecnológica e Sustentabilidade para o Dia a Dia no Campo</p>
+</header>
+
+<div class="container">
+
+    <div class="card full-width hero-section">
+        <div class="vector-img">🌱</div>
+        <div>
+            <h2>O que é a Sustentabilidade Rural?</h2>
+            <p>Produzir de forma sustentável significa garantir o sustento das famílias do campo hoje, sem esgotar os recursos hídricos e a fertilidade da terra para as próximas gerações. O <strong>EcoArado</strong> une ferramentas práticas para ajudar o produtor a economizar recursos, proteger o solo e otimizar o seu tempo.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🍃 Calculadora de Compostagem</h2>
+        <p>Descubra a proporção ideal para transformar resíduos em adubo orgânico de alta qualidade.</p>
+        
+        <div class="form-group">
+            <label for="materialSeco">Material Seco (Carbono):</label>
+            <select id="materialSeco">
+                <option value="serragem">Serragem / Maravalha</option>
+                <option value="folhas">Folhas Secas / Palha</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="materialVerde">Material Úmido (Nitrogênio):</label>
+            <select id="materialVerde">
+                <option value="esterco">Esterco Animal</option>
+                <option value="restos">Restos de Alimentos / Hortaliças</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="quantidadeVerde">Quantidade de Material Úmido (kg):</label>
+            <input type="number" id="quantidadeVerde" placeholder="Ex: 15">
+        </div>
+
+        <button onclick="calcularCompostagem()">Calcular Mistura</button>
+
+        <div class="resultado" id="blocoResultado" style="display: none;">
+            <h3>📋 Recomendação:</h3>
+            <p id="textoResultado"></p>
+        </div>
+    </div>
+
+    <div class="card weather-box">
+        <h2>☀️ Tempo no Campo</h2>
+        <p>Planeje seu plantio ou colheita com base nas condições atuais.</p>
+        <div class="weather-temp" id="tempDisplay">26°C</div>
+        <p id="conditionDisplay">☀️ Ensolarado, ideal para o manejo da terra.</p>
+        <button class="weather-btn" onclick="atualizarClima()">Simular Próximo Período</button>
+    </div>
+
+    <div class="card">
+        <h2>💡 Você Sabia?</h2>
+        <ul class="curiosidades-list">
+            <li><strong>Solo Vivo:</strong> Uma única colher de chá de solo saudável contém mais microrganismos benéficos do que a quantidade de pessoas no planeta Terra.</li>
+            <li><strong>Economia Circular:</strong> A compostagem reduz em até 50% o volume de resíduos que iriam para os aterros sanitários.</li>
+            <li><strong>Rotação de Culturas:</strong> Alternar o plantio de milho com feijão devolve naturalmente o nitrogênio ao solo, reduzindo gastos com fertilizantes industriais.</li>
+        </ul>
+    </div>
+
+    <div class="card game-zone full-width">
+        <h2>🎮 Desafio Eco-Trator 🚜</h2>
+        <p>Use as setas do teclado (◀ ▶) ou os botões na tela para pilotar o trator. Recolha os <strong>Adubos Orgânicos (Círculos Verdes 🍃)</strong> e evite os <strong>Agrotóxicos (Círculos Vermelhos ⚠️)</strong>!</p>
+        
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="800" height="350"></canvas>
+            
+            <div class="mobile-controls">
+                <button id="btnEsq">◀ Voltar</button>
+                <button id="btnDir">Avançar ▶</button>
+            </div>
+            <h3 id="placarJogo">Pontos: 0</h3>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div>Projeto desenvolvido para o Concurso Agrinho 2026</div>
+    <div>Tema: Sustentabilidade</div>
+    <div class="author">Desenvolvido por: Gustavo Rosário</div>
+</footer>
+
+<script>
+    // Lógica da Calculadora
+    function calcularCompostagem() {
+        const matSeco = document.getElementById('materialSeco').value;
+        const matVerde = document.getElementById('materialVerde').value;
+        const qtdVerde = parseFloat(document.getElementById('quantidadeVerde').value);
+
+        if (isNaN(qtdVerde) || qtdVerde <= 0) {
+            alert("Por favor, digite uma quantidade válida de quilos.");
+            return;
+        }
+
+        let proporcao = 1.0;
+        if (matVerde === 'esterco') {
+            proporcao = (matSeco === 'serragem') ? 1.5 : 2.0;
+        } else {
+            proporcao = (matSeco === 'serragem') ? 1.0 : 1.2;
+        }
+
+        const resultadoFinal = (qtdVerde * proporcao).toFixed(1);
+        const textSeco = document.getElementById('materialSeco').options[document.getElementById('materialSeco').selectedIndex].text;
+        const textVerde = document.getElementById('materialVerde').options[document.getElementById('materialVerde').selectedIndex].text;
+
+        document.getElementById('textoResultado').innerHTML = `Para cada <strong>${qtdVerde} kg</strong> de ${textVerde}, misture aproximadamente <strong>${resultadoFinal} kg</strong> de ${textSeco} para obter uma decomposição perfeita.`;
+        document.getElementById('blocoResultado').style.display = 'block';
+    }
+
+    // Lógica do Clima
+    const climas = [
+        { temp: "28°C", cond: "☀️ Ensolarado, ideal para o manejo da terra e revirar a compostagem." },
+        { temp: "22°C", cond: "🌧️ Chuva Moderada. Monitore o acúmulo de água nas valas de drenagem." },
+        { temp: "19°C", cond: "⛅ Nublado. Bom momento para fazer podas e aplicar compostos orgânicos." }
+    ];
+    let climaIndex = 0;
+
+    function atualizarClima() {
+        climaIndex = (climaIndex + 1) % climas.length;
+        document.getElementById('tempDisplay').innerText = climas[climaIndex].temp;
+        document.getElementById('conditionDisplay').innerText = climas[climaIndex].cond;
+    }
+
+    // === CÓDIGO DO JOGO DO TRATOR ===
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let trator = {
+        x: 100,
+        y: 200,
+        width: 50,
+        height: 40,
+        speed: 0,
+        maxSpeed: 5,
+        accel: 0.2,
+        friction: 0.95,
+        angle: 0
+    };
+
+    let pontos = 0;
+    let itens = [];
+    let keys = {};
+
+    function criarItem() {
+        const tipos = ['adubo', 'toxico'];
+        const tipoAleatorio = tipos[Math.floor(Math.random() * tipos.length)];
+        itens.push({
+            x: canvas.width + Math.random() * 200,
+            y: 180 + Math.random() * 70,
+            tipo: tipoAleatorio,
+            radius: 12,
+            coletado: false
+        });
+    }
+    setInterval(criarItem, 2000);
+
+    window.addEventListener('keydown', e => keys[e.code] = true);
+    window.addEventListener('keyup', e => keys[e.code] = false);
+
+    const btnEsq = document.getElementById('btnEsq');
+    const btnDir = document.getElementById('btnDir');
+    let touchEsquerda = false;
+    let touchDireita = false;
+
+    btnEsq.addEventListener('mousedown', () => touchEsquerda = true);
+    btnEsq.addEventListener('mouseup', () => touchEsquerda = false);
+    btnDir.addEventListener('mousedown', () => touchDireita = true);
+    btnDir.addEventListener('mouseup', () => touchDireita = false);
+    btnEsq.addEventListener('touchstart', (e) => { e.preventDefault(); touchEsquerda = true; });
+    btnEsq.addEventListener('touchend', () => touchEsquerda = false);
+    btnDir.addEventListener('touchstart', (e) => { e.preventDefault(); touchDireita = true; });
+    btnDir.addEventListener('touchend', () => touchDireita = false);
+
+    function loopJogo() {
+        atualizarJogo();
+        desenharJogo();
+        requestAnimationFrame(loopJogo);
+    }
+
+    function atualizarJogo() {
+        if (keys['ArrowRight'] || touchDireita) {
+            trator.speed = Math.min(trator.speed + trator.accel, trator.maxSpeed);
+        } else if (keys['ArrowLeft'] || touchEsquerda) {
+            trator.speed = Math.max(trator.speed - trator.accel, -trator.maxSpeed);
+        } else {
+            trator.speed *= trator.friction;
+        }
+
+        trator.y = 240 + Math.sin(trator.x * 0.02) * 15;
+        trator.angle = Math.cos(trator.x * 0.02) * 0.15;
+
+        itens.forEach(item => {
+            item.x -= trator.speed;
+            let dist = Math.hypot(item.x - trator.x, item.y - trator.y);
+            if (dist < 30 && !item.coletado) {
+                item.coletado = true;
+                if (item.tipo === 'adubo') {
+                    pontos += 10;
+                } else {
+                    pontos = Math.max(0, pontos - 15);
+                }
+                document.getElementById('placarJogo').innerText = "Pontos: " + pontos;
+            }
+        });
+
+        itens = itens.filter(item => item.x > -50 && !item.coletado);
+    }
+
+    function desenharJogo() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Sol
+        ctx.fillStyle = "#FFD700";
+        ctx.beginPath();
+        ctx.arc(700, 60, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Montanhas fundo
+        ctx.fillStyle = "#a5d6a7";
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height);
+        for (let i = 0; i <= canvas.width; i++) {
+            ctx.lineTo(i, 260 + Math.sin(i * 0.01) * 20);
+        }
+        ctx.lineTo(canvas.width, canvas.height);
+        ctx.fill();
+
+        // Solo frente
+        ctx.fillStyle = "#4caf50";
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height);
+        for (let i = 0; i <= canvas.width; i++) {
+            ctx.lineTo(i, 275 + Math.sin(i * 0.02) * 15);
+        }
+        ctx.lineTo(canvas.width, canvas.height);
+        ctx.fill();
+
+        // Itens
+        itens.forEach(item => {
+            ctx.beginPath();
+            if (item.tipo === 'adubo') {
+                ctx.fillStyle = '#00e676';
+                ctx.arc(item.x, item.y, item.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = "12px Arial";
+                ctx.fillText("🍃", item.x - 6, item.y + 4);
+            } else {
+                ctx.fillStyle = '#ff1744';
+                ctx.arc(item.x, item.y, item.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = "12px Arial";
+                ctx.fillText("⚠️", item.x - 6, item.y + 4);
+            }
+        });
+
+        // Desenhar Trator Detalhado
+        ctx.save();
+        ctx.translate(trator.x, trator.y);
+        ctx.rotate(trator.angle);
+
+        ctx.fillStyle = "#228B22";
+        ctx.fillRect(-25, -25, 40, 20); 
+
+        ctx.fillStyle = "#FFCC00";
+        ctx.fillRect(-10, -45, 20, 20);
+        ctx.fillStyle = "#E0FFFF";
+        ctx.fillRect(2, -41, 6, 12);
+
+        ctx.fillStyle = "#1e5e1e";
+        ctx.fillRect(15, -18, 15, 13);
+
+        ctx.fillStyle = "#333";
+        ctx.fillRect(20, -30, 4, 12);
+
+        ctx.fillStyle = "#111";
+        ctx.beginPath();
+        ctx.arc(-18, 2, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFCC00";
+        ctx.beginPath();
+        ctx.arc(-18, 2, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#111";
+        ctx.beginPath();
+        ctx.arc(20, 6, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFCC00";
+        ctx.beginPath();
+        ctx.arc(20, 6, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+    loopJogo();
+</script>
+</body>
+</html>

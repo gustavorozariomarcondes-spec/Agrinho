@@ -1,0 +1,223 @@
+:root {
+    --primary: #2e7d32;
+    --primary-dark: #1b5e20;
+    --secondary: #81c784;
+    --accent: #ffb74d;
+    --background: #f1f8e9;
+    --text: #263238;
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 12px 0 0 0;
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: 2fr 1fr;
+    }
+    .full-width {
+        grid-column: span 2;
+    }
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 6px 12px var(--shadow);
+    border-top: 6px solid var(--primary);
+}
+
+h2 {
+    color: var(--primary-dark);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .hero-section {
+        flex-direction: row;
+        text-align: left;
+    }
+}
+
+.vector-img {
+    width: 130px;
+    height: 130px;
+    background: linear-gradient(135deg, var(--secondary), #a5d6a7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+select, input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #c8e6c9;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+button {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+}
+
+.resultado {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #e8f5e9;
+    border-left: 6px solid var(--primary);
+    border-radius: 8px;
+}
+
+.weather-box {
+    text-align: center;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    border-top: none;
+}
+
+.weather-box h2 { color: white; justify-content: center; }
+
+.weather-temp {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.weather-btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid white;
+}
+
+.curiosidades-list { padding-left: 20px; }
+.curiosidades-list li { margin-bottom: 12px; }
+
+/* CSS Da Zona do Canvas do Jogo */
+.game-zone {
+    background: #fffde7;
+    border-top-color: var(--accent);
+}
+
+.canvas-container {
+    text-align: center;
+    background: #81c784;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#gameCanvas {
+    background: linear-gradient(#87CEEB, #e0f2f1);
+    border: 3px solid #2e7d32;
+    border-radius: 8px;
+    max-width: 100%;
+    height: auto;
+}
+
+.mobile-controls {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.mobile-controls button {
+    width: 120px;
+    background-color: var(--primary-dark);
+}
+
+#placarJogo {
+    color: white;
+    margin: 15px 0 0 0;
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px #000;
+}
+
+footer {
+    background-color: var(--text);
+    color: #cfd8dc;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+    border-top: 4px solid var(--primary-dark);
+}
+
+footer .author {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 12px;
+}
